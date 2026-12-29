@@ -1,0 +1,15 @@
+[Unit]
+Description=Local AI CRUD API
+After=network.target ollama.service
+Wants=ollama.service
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+Environment=OLLAMA_MODEL=llama3.2
+ExecStart=__DIR__/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
